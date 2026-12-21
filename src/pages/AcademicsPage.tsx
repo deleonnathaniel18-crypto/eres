@@ -1,5 +1,13 @@
-import { AlertCircle } from 'lucide-react';
-import { GRADE_LEVELS, SCHOOL_CALENDAR, SCHOOL_PROFILE } from '../data/schoolData';
+import { AlertCircle, ExternalLink } from 'lucide-react';
+import {
+  DEPED_PORTALS,
+  DEPED_TV_PLAYLISTS,
+  GRADE_LEVELS,
+  SCHOOL_CALENDAR,
+  SCHOOL_PROFILE,
+  SLM_FOLDERS,
+  TEACHING_AND_LIBRARY_RESOURCES,
+} from '../data/schoolData';
 
 export function AcademicsPage() {
   return (
@@ -51,7 +59,135 @@ export function AcademicsPage() {
         </div>
       </section>
 
-      <section id="calendar" className="section">
+      {/* LRMDS Learning Materials & Library Resources */}
+      <section id="lrmds" className="section">
+        <div className="container">
+          <div className="section__header">
+            <div className="section__eyebrow">ERES LRMDS Portal Resources</div>
+            <h2 className="section__title">Self-Learning Modules (SLMs) &amp; Library</h2>
+          </div>
+
+          <p style={{ maxWidth: '72ch', color: 'var(--ink-secondary)', marginBottom: '1.25rem' }}>
+            Direct access to grade-level Self-Learning Modules, Learning Activity Sheets,
+            the ERES Library OPAC, and DepEd digital learning portals.
+          </p>
+
+          <h3 className="serif" style={{ fontSize: '1.2rem', color: 'var(--navy)', marginBottom: '0.75rem' }}>
+            Grade-Level SLMs &amp; Activity Sheets (Google Drive)
+          </h3>
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
+              gap: '0.625rem',
+              marginBottom: '2rem',
+            }}
+          >
+            {SLM_FOLDERS.map((item) => (
+              <a
+                key={item.label}
+                href={item.url}
+                target="_blank"
+                rel="noreferrer"
+                className="btn btn-ghost"
+                style={{ justifyContent: 'space-between', textAlign: 'left' }}
+              >
+                <span>{item.label}</span>
+                <ExternalLink size={14} strokeWidth={1.75} />
+              </a>
+            ))}
+          </div>
+
+          <h3 className="serif" style={{ fontSize: '1.2rem', color: 'var(--navy)', marginBottom: '0.75rem' }}>
+            Library OPAC, Teaching &amp; Student Resources
+          </h3>
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
+              gap: '1rem',
+              marginBottom: '2rem',
+            }}
+          >
+            {TEACHING_AND_LIBRARY_RESOURCES.map((res) => (
+              <a
+                key={res.title}
+                href={res.url}
+                target="_blank"
+                rel="noreferrer"
+                style={{
+                  display: 'block',
+                  textDecoration: 'none',
+                  border: '1px solid var(--border)',
+                  borderRadius: 'var(--radius)',
+                  padding: '1rem',
+                  backgroundColor: '#ffffff',
+                }}
+              >
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem', marginBottom: '0.35rem' }}>
+                  <strong style={{ color: 'var(--navy)', fontSize: '1rem' }}>{res.title}</strong>
+                  <ExternalLink size={14} strokeWidth={1.75} style={{ color: 'var(--ochre-dark)', flexShrink: 0 }} />
+                </div>
+                <p style={{ fontSize: '0.875rem', color: 'var(--ink-secondary)', marginBottom: 0 }}>
+                  {res.description}
+                </p>
+              </a>
+            ))}
+          </div>
+
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))',
+              gap: '1.5rem',
+            }}
+          >
+            <div>
+              <h3 className="serif" style={{ fontSize: '1.15rem', color: 'var(--navy)', marginBottom: '0.75rem' }}>
+                DepEd TV Playlists (YouTube)
+              </h3>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
+                {DEPED_TV_PLAYLISTS.map((pl) => (
+                  <a
+                    key={pl.label}
+                    href={pl.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="btn btn-secondary"
+                    style={{ padding: '0.4rem 0.75rem', fontSize: '0.8125rem' }}
+                  >
+                    {pl.label}
+                    <ExternalLink size={13} />
+                  </a>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <h3 className="serif" style={{ fontSize: '1.15rem', color: 'var(--navy)', marginBottom: '0.75rem' }}>
+                Official DepEd &amp; SDO Caloocan Portals
+              </h3>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
+                {DEPED_PORTALS.map((portal) => (
+                  <a
+                    key={portal.label}
+                    href={portal.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="btn btn-ghost"
+                    style={{ padding: '0.4rem 0.75rem', fontSize: '0.8125rem' }}
+                  >
+                    {portal.label}
+                    <ExternalLink size={13} />
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="calendar" className="section section--surface">
         <div className="container">
           <div className="section__header">
             <div className="section__eyebrow">Annual Schedule</div>

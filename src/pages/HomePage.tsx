@@ -10,7 +10,8 @@ import {
   Users,
 } from 'lucide-react';
 import { PhotoPlaceholder } from '../components/PhotoPlaceholder';
-import { ADVISORIES, GRADE_LEVELS, SCHOOL_PROFILE, type Advisory } from '../data/schoolData';
+import { useBulletins } from '../data/bulletinStore';
+import { GRADE_LEVELS, SCHOOL_PROFILE, type Advisory } from '../data/schoolData';
 import { ENGLISH_ARTICLES, FILIPINO_ARTICLES, MASTHEAD_INFO } from '../data/paperData';
 import './HomePage.css';
 
@@ -39,12 +40,14 @@ function getTagClass(category: Advisory['category']) {
 }
 
 export function HomePage() {
+  const { bulletins } = useBulletins();
   const [selectedCategory, setSelectedCategory] = useState<FilterCategory>('All');
 
+  const latestFour = bulletins.slice(0, 4);
   const filteredAdvisories =
     selectedCategory === 'All'
-      ? ADVISORIES
-      : ADVISORIES.filter((item) => item.category === selectedCategory);
+      ? latestFour
+      : latestFour.filter((item) => item.category === selectedCategory);
 
   const leadEnglish = ENGLISH_ARTICLES[0];
   const leadFilipino = FILIPINO_ARTICLES[0];
@@ -176,6 +179,12 @@ export function HomePage() {
                 </div>
               </article>
             ))}
+          </div>
+
+          <div style={{ marginTop: '1.25rem', display: 'flex', justifyContent: 'flex-end' }}>
+            <Link to="/bulletin" className="btn btn-secondary">
+              View All Bulletins ({bulletins.length}) →
+            </Link>
           </div>
         </div>
       </section>

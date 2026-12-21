@@ -1,0 +1,9 @@
+name = "eulogio-rodriguez-es"
+compatibility_date = "2024-12-01"
+pages_build_output_dir = "dist"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "eres-db"
+database_id = "addc826b-24f2-4d53-a630-29924c2569af"
+migrations_dir = "migrations"

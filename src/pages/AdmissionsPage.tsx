@@ -94,9 +94,19 @@ export function AdmissionsPage() {
 
       <section id="forms" className="section section--surface">
         <div className="container">
-          <div className="section__header">
-            <div className="section__eyebrow">School Records &amp; Templates</div>
-            <h2 className="section__title">Downloadable &amp; Office Forms</h2>
+          <div className="section__header section__header--row">
+            <div>
+              <div className="section__eyebrow">School Records &amp; Templates</div>
+              <h2 className="section__title">Downloadable &amp; Office Forms</h2>
+            </div>
+            <a
+              href="https://drive.google.com/drive/folders/1u-twNgFjaa2MO8Lz9K3tQ2755wDuJZaq?usp=sharing"
+              target="_blank"
+              rel="noreferrer"
+              className="btn btn-secondary"
+            >
+              Open ERES Forms Folder (Google Drive) →
+            </a>
           </div>
 
           <div className="civic-table-wrap">

@@ -8,11 +8,24 @@ export interface Advisory {
   isPlaceholder?: boolean;
 }
 
+export type DirectoryGroup =
+  | 'Administration'
+  | 'Master Teachers'
+  | 'Kinder'
+  | 'Grade 1'
+  | 'Grade 2'
+  | 'Grade 3'
+  | 'Grade 4'
+  | 'Grade 5'
+  | 'Grade 6'
+  | 'ALS & Coordinators'
+  | 'Non-Teaching';
+
 export interface DirectoryEntry {
-  role: string;
   name: string;
-  officeOrGrade: string;
-  status: 'Placeholder — Verify with School Admin' | 'Historical Record';
+  rank: string;
+  group: DirectoryGroup;
+  assignment: string;
 }
 
 export interface DownloadableForm {
@@ -43,27 +56,129 @@ export const SCHOOL_PROFILE = {
   officeHours: 'Monday to Friday, 7:00 AM – 4:00 PM (Except Regular Holidays)',
   sdoWebsite: 'https://depedcaloocan.com',
   sdoEmail: 'caloocan.city@deped.gov.ph',
-  legacyPhoneNote: '352-35-66 (Previously listed landline; verify current 8-digit Metro Manila trunkline with School Office)',
-  legacyEmailNote: 'eres.lrmdsportal@gmail.com (Previously listed LRMDS portal email; verify active official school email)',
+  phone: '(02) 8352-3165',
+  phoneHref: 'tel:+63283523165',
+  email: '136622@deped.gov.ph',
+  altEmail: 'e.rodriguezelem2019@gmail.com',
+  facebookUrl: 'https://www.facebook.com/DepEd136622ERES',
+  messengerUrl: 'https://m.me/DepEd136622ERES',
   history: [
     {
       year: '1958',
-      event: 'Established as the Tandang Sora Elementary School Annex at 10th Street corner 11th Avenue, Caloocan City.',
+      event:
+        'Established as the Tandang Sora Elementary School Annex at 10th Street corner 11th Avenue with 2 rooms, 2 teachers, and 4 classrooms under first school head Mr. Julio Pangilinan.',
     },
     {
       year: 'Early 1960s',
-      event: 'Granted full administrative independence and renamed Eulogio Rodriguez Elementary School after Barrio Rodriguez.',
+      event:
+        'Granted full administrative independence and renamed Eulogio Rodriguez Elementary School after Barrio Rodriguez.',
     },
     {
       year: '1983 – 1985',
-      event: 'Relocated to its present campus site along Biglang-Awa Street corner 11th Avenue under the administration of then-Principal Juanito Dela Cruz.',
+      event:
+        'Relocated to its present campus site along Biglang-Awa Street corner 11th Avenue under the administration of then-Principal Mr. Juanito Dela Cruz.',
     },
     {
-      year: 'Present',
-      event: 'Continues serving families in South Caloocan (Grace Park / Barangay 100 and neighboring barangays) under SDO Caloocan.',
+      year: '2018 – Present',
+      event:
+        'Expanded under past leadership including Mrs. Domitilla Gutierrez (starting May 22, 2018); serves South Caloocan (Grace Park / Barangay 100) under SDO Caloocan with ~45 permanent teaching personnel.',
     },
   ],
 };
+
+export const DEPED_MISSION_VISION = {
+  mission:
+    'To protect and promote the right of every Filipino to quality, equitable, culture-based, and complete basic education where: Students learn in a child-friendly, gender-sensitive, safe, and motivating environment; Teachers facilitate learning and constantly nurture every learner; Administrators and staff, as stewards of the institution, ensure an enabling and supportive environment for effective learning to happen; Family, community, and other stakeholders are actively engaged and share responsibility for developing life-long learners.',
+  vision:
+    'We dream of Filipinos who passionately love their country and whose values and competencies enable them to realize their full potential and contribute meaningfully to building the nation. As a learner-centered public institution, the Department of Education continuously improves itself to better serve its stakeholders.',
+  coreValues: ['Maka-Diyos', 'Maka-tao', 'Makakalikasan', 'Makabansa'],
+};
+
+export const CLUBS_ORGANIZATIONS = [
+  {
+    name: 'Supreme Pupil Government (SPG)',
+    description: 'Official student governance body representing ERES learners in school activities and civic projects.',
+  },
+  {
+    name: 'Kalipay Drum & Lyre',
+    description: 'School marching band and musical ensemble performing at campus and division events.',
+  },
+  {
+    name: 'Boy Scouts of the Philippines (BSP)',
+    description: 'Scouting program building leadership, outdoor readiness, and community service.',
+  },
+  {
+    name: 'Girl Scouts of the Philippines (GSP)',
+    description: 'Girl scouting movement fostering civic responsibility, teamwork, and life skills.',
+  },
+];
+
+export const SLM_FOLDERS = [
+  { label: 'SLMs — Kindergarten', url: 'https://drive.google.com/drive/folders/1uedYNtEKajgUOA1BO6DP_2iaBQBg-3CK?usp=sharing' },
+  { label: 'SLMs — Grade 1', url: 'https://drive.google.com/drive/folders/1xQgLGF--R10QX1j5GE2tZ7seDfPNwDFt?usp=sharing' },
+  { label: 'SLMs — Grade 2', url: 'https://drive.google.com/drive/folders/1utqIbRDXb30QleFuTFTVGtb_-ZXVSkN4?usp=sharing' },
+  { label: 'SLMs — Grade 3', url: 'https://drive.google.com/drive/folders/1md0bg8wzxykl55qmoW2BtdwgeIzL0hZH?usp=sharing' },
+  { label: 'SLMs — Grade 4', url: 'https://drive.google.com/drive/folders/13FmSVCZ-hyJHlqHgJdHj-bnnFwCJl1km?usp=sharing' },
+  { label: 'SLMs — Grade 5', url: 'https://drive.google.com/drive/folders/1tJcLW-6FYIwd9xz21ROOV-H3wffZBAeb?usp=sharing' },
+  { label: 'SLMs — Grade 6', url: 'https://drive.google.com/drive/folders/1Cd4X6_jh5QUBw3BAIf9bkQi_hYltzPDH?usp=sharing' },
+  { label: 'SLMs — Homeroom Guidance', url: 'https://drive.google.com/drive/folders/1aYKfEkOTeND8gba7JTEOyKq5z7tlJWyd?usp=sharing' },
+  { label: 'SLM — PIVOT', url: 'https://drive.google.com/drive/folders/1Cdl8CFa4JOKyzLLhI-6PM9RNF0i221LQ?usp=sharing' },
+  { label: 'Learning Activity Sheets', url: 'https://drive.google.com/drive/folders/1arPaq0Q5TSKOZO8GrQreMcmynfZ4rdj4?usp=sharing' },
+];
+
+export const TEACHING_AND_LIBRARY_RESOURCES = [
+  {
+    title: 'ERES Library OPAC',
+    description: 'Online Public Access Catalog for school library books and references.',
+    url: 'https://eres2018.librarika.com/',
+  },
+  {
+    title: 'Storybooks Collection',
+    description: 'Digitized reading storybooks for primary and intermediate learners.',
+    url: 'https://drive.google.com/drive/folders/1HKqdude9q_pSFXJxDMHqacbU71ksevhr?usp=sharing',
+  },
+  {
+    title: 'Downloadable Forms (Drive)',
+    description: 'Official school and teacher downloadable forms repository.',
+    url: 'https://drive.google.com/drive/folders/1u-twNgFjaa2MO8Lz9K3tQ2755wDuJZaq?usp=sharing',
+  },
+  {
+    title: 'FLDP / WHLP',
+    description: 'Weekly Home Learning Plans and teacher instructional guides.',
+    url: 'https://drive.google.com/drive/folders/1l8OaHg3fnG3yQILlTs2Xsz0TGj1pA_am?usp=sharing',
+  },
+  {
+    title: 'Wellness Campus',
+    description: 'Student health, nutrition, and wellness program materials.',
+    url: 'https://drive.google.com/drive/folders/1TyPKdrkno_OPSLzfhZkMBnR1tjG_ZUtL?usp=sharing',
+  },
+  {
+    title: 'Ang Mabuhay (Drive Archive)',
+    description: 'School publication archive folder linked from the ERES LRMDS portal.',
+    url: 'https://drive.google.com/drive/folders/1S0EOhRY1gmsO44sDxtaH_lwodf2T9jb2?usp=sharing',
+  },
+];
+
+export const DEPED_PORTALS = [
+  { label: 'DepEd LRMDS', url: 'https://lrmds.deped.gov.ph/' },
+  { label: 'DepEd LMS (NCR)', url: 'https://ncr1.lms.deped.gov.ph/moodle/index.php' },
+  { label: 'DepEd PD-LMS', url: 'https://training.deped.gov.ph/' },
+  { label: 'DepEd Commons', url: 'https://commons.deped.gov.ph/' },
+  { label: 'DepEd LIS', url: 'https://lis.deped.gov.ph/' },
+  { label: 'DepEd Caloocan', url: 'https://depedcaloocan.com/' },
+  { label: 'LR Caloocan', url: 'https://lrcaloocan.wixsite.com/portal' },
+];
+
+export const DEPED_TV_PLAYLISTS = [
+  { label: 'Kinder', url: 'https://www.youtube.com/watch?v=x5WEpnJgfM0&list=PLt4fcXk5_zMxeg_rES85uk4FS_ttwJx3L' },
+  { label: 'Grade 1', url: 'https://www.youtube.com/watch?v=6aaNLHo0VZM&list=PLt4fcXk5_zMyQpJsQo2nJW4C_qUxRXFP8' },
+  { label: 'Grade 2', url: 'https://www.youtube.com/watch?v=aQODbYX4bhQ&list=PLt4fcXk5_zMxDWJM1gQIgZRmkm9ErPfTK' },
+  { label: 'Grade 3', url: 'https://www.youtube.com/watch?v=PMjEgJw8Mgw&list=PLt4fcXk5_zMy6CnsmiN4eUnj0YHnOIOa2' },
+  { label: 'Grade 4', url: 'https://www.youtube.com/watch?v=cWExc9Y6sLA&list=PLt4fcXk5_zMynrycsZTOGVaUrQR1_qKNU' },
+  { label: 'Grade 5', url: 'https://www.youtube.com/watch?v=uzAbzn8wSlg&list=PLt4fcXk5_zMxgow25gb_c_dzIfGDBBmNq' },
+  { label: 'Grade 6', url: 'https://www.youtube.com/watch?v=3jbteqRLwZU&list=PLt4fcXk5_zMyWkugn1Lju8r9H4AgrTwBX' },
+  { label: 'ALS', url: 'https://www.youtube.com/watch?v=AfyrOFHliJ4&list=PLt4fcXk5_zMxlmB9LVIk1bD8d9fOuVGw7' },
+];
 
 export const ADVISORIES: Advisory[] = [
   {
@@ -109,47 +224,350 @@ export const ADVISORIES: Advisory[] = [
 ];
 
 export const DIRECTORY_ENTRIES: DirectoryEntry[] = [
+  // Administration
   {
-    role: 'Office of the School Principal',
-    name: '[PLACEHOLDER: Current School Head — Verify with SDO Caloocan]',
-    officeOrGrade: 'Administration Building, Ground Floor',
-    status: 'Placeholder — Verify with School Admin',
+    name: 'Ma. Luisa B. Dela Cruz',
+    rank: 'Principal I',
+    group: 'Administration',
+    assignment: 'School Head / Office of the Principal',
   },
   {
-    role: 'Assistant / Officer-in-Charge',
-    name: '[PLACEHOLDER: Assistant Principal / OIC Name]',
-    officeOrGrade: 'Administration Office',
-    status: 'Placeholder — Verify with School Admin',
+    name: 'Dr. Jelma N. Ramirez',
+    rank: 'Head Teacher I',
+    group: 'Administration',
+    assignment: 'Assistant to the Principal',
+  },
+
+  // Master Teachers
+  {
+    name: 'Chery Pie M. Lee',
+    rank: 'Master Teacher I',
+    group: 'Master Teachers',
+    assignment: 'Grade 4 - Humility (Chairman); District & School Filipino, Phil-IRI (Fil), Journalism (Fil) Coordinator; CIP Focal Person',
   },
   {
-    role: 'School Registrar / LIS Coordinator',
-    name: '[PLACEHOLDER: LIS & Enrollment Coordinator]',
-    officeOrGrade: 'Registrar & Records Desk',
-    status: 'Placeholder — Verify with School Admin',
+    name: 'Jomar A. Pangilinan',
+    rank: 'Master Teacher I',
+    group: 'Master Teachers',
+    assignment: 'Grade 6 - Faith (Chairman); SBM In-Charge; Planning Officer',
   },
   {
-    role: 'Kindergarten & Grade 1–3 Chairpersons',
-    name: '[PLACEHOLDER: Key Stage 1 Grade-Level Chairs]',
-    officeOrGrade: 'Primary Wing (Kindergarten – Grade 3)',
-    status: 'Placeholder — Verify with School Admin',
+    name: 'Dr. Rhea G. Bueno',
+    rank: 'Master Teacher I',
+    group: 'Master Teachers',
+    assignment: 'Grade 5 - Charity; WINS Coordinator; L&D & IPBT Focal Person',
   },
   {
-    role: 'Grade 4–6 Chairpersons',
-    name: '[PLACEHOLDER: Key Stage 2 Grade-Level Chairs]',
-    officeOrGrade: 'Intermediate Wing (Grades 4 – 6)',
-    status: 'Placeholder — Verify with School Admin',
+    name: 'Mayumi D. Brillantes',
+    rank: 'Master Teacher I',
+    group: 'Master Teachers',
+    assignment: 'Grade 6 - Love; Reading Intervention Program (Eng) Focal Person; FOI Receiving Officer; SELG Adviser',
   },
   {
-    role: 'School Paper Advisers (English & Filipino)',
-    name: '[PLACEHOLDER: Campus Journalism Advisers]',
-    officeOrGrade: 'Faculty Room / Journalism Corner',
-    status: 'Placeholder — Verify with School Admin',
+    name: 'Alfonso S. Custodio Jr.',
+    rank: 'Master Teacher I',
+    group: 'Master Teachers',
+    assignment: 'Grade 4 - Kindness; School MAPEH Coordinator',
+  },
+
+  // Kinder
+  {
+    name: 'Shane Gabrielle Anne R. Gutierrez',
+    rank: 'Teacher I',
+    group: 'Kinder',
+    assignment: 'Kinder - Eagle & Dove (Chairman); CSE Focal Person',
   },
   {
-    role: 'Brigada Eskwela & DRRM Coordinator',
-    name: '[PLACEHOLDER: School DRRM & Brigada Coordinator]',
-    officeOrGrade: 'School Clinic / DRRM Desk',
-    status: 'Placeholder — Verify with School Admin',
+    name: 'Raquel M. Caliboso',
+    rank: 'Teacher II',
+    group: 'Kinder',
+    assignment: 'Kinder - Hornbill & Pelican; Kindergarten & Kid Scout Coordinator',
+  },
+  {
+    name: 'Ruby Carla A. Clemente',
+    rank: 'Teacher I',
+    group: 'Kinder',
+    assignment: 'Kinder - Hawk & Falcon; Twinkler Coordinator',
+  },
+  {
+    name: 'Mary Grace C. Dalisay',
+    rank: 'Teacher II',
+    group: 'Kinder',
+    assignment: 'Kinder - Seagull & Pigeon; School Buildings & Facilities Maintenance In-Charge',
+  },
+
+  // Grade 1
+  {
+    name: 'Maria Lorena S. Villareal',
+    rank: 'Teacher II',
+    group: 'Grade 1',
+    assignment: 'Grade 1 - Dahlia (Grade Chairman)',
+  },
+  {
+    name: 'Jhonna V. Amar',
+    rank: 'Teacher II',
+    group: 'Grade 1',
+    assignment: 'Grade 1 - Orchid; Clinic Teacher (PM); Health Coordinator',
+  },
+  {
+    name: 'Marilou N. Antipolo',
+    rank: 'Teacher II',
+    group: 'Grade 1',
+    assignment: 'Grade 1 - Lily; SRC Focal Person',
+  },
+  {
+    name: 'Lilian C. Argente',
+    rank: 'Teacher II',
+    group: 'Grade 1',
+    assignment: 'Grade 1 - Ivy; Art Coordinator',
+  },
+  {
+    name: 'Pearl Joy A. Baynas',
+    rank: 'Teacher III',
+    group: 'Grade 1',
+    assignment: 'Grade 1 - Rose; Kab Scout Adviser; Librarian; MFAT Coordinator',
+  },
+  {
+    name: 'Melanie C. Palma',
+    rank: 'Teacher III',
+    group: 'Grade 1',
+    assignment: 'Grade 1 - Daisy; ESP Coordinator; CACHET Focal Person',
+  },
+
+  // Grade 2
+  {
+    name: 'Norlyn S. Crespo',
+    rank: 'Teacher II',
+    group: 'Grade 2',
+    assignment: 'Grade 2 - Zinnia (Grade Chairman); Brigada Eskwela Coordinator',
+  },
+  {
+    name: 'Evangeline A. Baylon',
+    rank: 'Teacher II',
+    group: 'Grade 2',
+    assignment: 'Grade 2 - Lilac; Discipline Officer (AM)',
+  },
+  {
+    name: 'Aquilina G. Deleña',
+    rank: 'Teacher II',
+    group: 'Grade 2',
+    assignment: 'Grade 2 - Carnation; AP Coordinator; SELG Co-Adviser',
+  },
+  {
+    name: 'Nicole B. Gaerlan',
+    rank: 'Teacher I',
+    group: 'Grade 2',
+    assignment: 'Grade 2 - Dandelion; BERT & LRMDS Coordinator',
+  },
+  {
+    name: 'Regina F. Mallo',
+    rank: 'Teacher I',
+    group: 'Grade 2',
+    assignment: 'Grade 2 - Marigold; School Wellness Focal Person',
+  },
+  {
+    name: 'Tricia G. Relucio',
+    rank: 'Teacher III',
+    group: 'Grade 2',
+    assignment: 'Grade 2 - Primrose; Star Scout Coordinator; Clinician (AM)',
+  },
+
+  // Grade 3
+  {
+    name: 'Rachelle Anne G. Mararac',
+    rank: 'Teacher I',
+    group: 'Grade 3',
+    assignment: 'Grade 3 - Hyacinth (Grade Chairman)',
+  },
+  {
+    name: 'Helen S. Bañada',
+    rank: 'Teacher III',
+    group: 'Grade 3',
+    assignment: 'Grade 3 - Lavender; SDRRM & RCY Coordinator',
+  },
+  {
+    name: 'Librada B. Espiritu',
+    rank: 'Teacher III',
+    group: 'Grade 3',
+    assignment: 'Grade 3 - Sunflower; Discipline Officer (PM)',
+  },
+  {
+    name: 'Michelle R. Flores',
+    rank: 'Teacher III',
+    group: 'Grade 3',
+    assignment: 'Grade 3 - Daffodil; In-Charge of MRF; YES-O Adviser',
+  },
+  {
+    name: 'Genoveva C. Tamayo',
+    rank: 'Teacher III',
+    group: 'Grade 3',
+    assignment: 'Grade 3 - Jasmine; NDEP & Adolescent Reproductive Health Coordinator',
+  },
+  {
+    name: 'Remylyn C. Tulagan',
+    rank: 'Teacher III',
+    group: 'Grade 3',
+    assignment: 'Grade 3 - Tulip; ELLN & Reading Coordinator (English)',
+  },
+
+  // Grade 4
+  {
+    name: 'Nerissa D. Aquino',
+    rank: 'Teacher II',
+    group: 'Grade 4',
+    assignment: 'Grade 4 - Reverence; Numeracy Intervention Program Focal Person',
+  },
+  {
+    name: 'Ophelia C. Sola',
+    rank: 'Teacher III',
+    group: 'Grade 4',
+    assignment: 'Grade 4 - Honesty; EPP/TLE Adviser; School Garden & Gulayan sa Paaralan Focal Person',
+  },
+
+  // Grade 5
+  {
+    name: 'Sarah Jane D. Bojador',
+    rank: 'Teacher I',
+    group: 'Grade 5',
+    assignment: 'Grade 5 - Wisdom (Grade Chairman); School Mental Health Coordinator',
+  },
+  {
+    name: 'Rizalina C. Astorga',
+    rank: 'Teacher III',
+    group: 'Grade 5',
+    assignment: 'Grade 5 - Compassion; Math & School Testing Coordinator; DPDS Focal Person',
+  },
+  {
+    name: 'Mayveline G. Jose',
+    rank: 'Teacher III',
+    group: 'Grade 5',
+    assignment: 'Grade 5 - Integrity; District & School Reading & Sports Coordinator',
+  },
+
+  // Grade 6
+  {
+    name: 'Kristine Joy A. Belangel',
+    rank: 'Teacher III',
+    group: 'Grade 6',
+    assignment: 'Grade 6 - Hope; Science & ICT Coordinator; GAD Focal Person',
+  },
+  {
+    name: 'Juliet R. Hidalgo',
+    rank: 'Master Teacher III',
+    group: 'Grade 6',
+    assignment: 'Grade 6 - Peace; 4Ps Focal Person',
+  },
+  {
+    name: 'Aileen C. Salvosa',
+    rank: 'Teacher III',
+    group: 'Grade 6',
+    assignment: 'Grade 6 - Joy; Canteen Manager; GSP Adviser',
+  },
+
+  // ALS & Key Coordinators
+  {
+    name: 'Flora B. San Miguel',
+    rank: 'Teacher I',
+    group: 'ALS & Coordinators',
+    assignment: 'ALS Teacher; Guidance Teacher; Records In-Charge',
+  },
+  {
+    name: 'Marvin A. Aquino',
+    rank: 'Teacher III',
+    group: 'ALS & Coordinators',
+    assignment: 'SBFP Coordinator; Drum & Lyre Band Co-Coordinator; Science Club Adviser',
+  },
+  {
+    name: 'Harly Joseph S. Ignacio',
+    rank: 'Teacher II',
+    group: 'ALS & Coordinators',
+    assignment: 'BSP Adviser (Grade 6 Faculty)',
+  },
+  {
+    name: 'Eddie M. Jose',
+    rank: 'Teacher III',
+    group: 'ALS & Coordinators',
+    assignment: 'School Property Custodian; Creative Design Adviser (Grade 3 Faculty)',
+  },
+  {
+    name: 'Edmundo Ocampo',
+    rank: 'Teacher II',
+    group: 'ALS & Coordinators',
+    assignment: 'English, Phil-IRI (Eng) & Journalism (Eng) Coordinator; Inclusive Education Focal Person',
+  },
+  {
+    name: 'Michelle S. Dayag',
+    rank: 'Teacher I',
+    group: 'ALS & Coordinators',
+    assignment: 'GAD Vice-Focal Person (Grade 3 Faculty)',
+  },
+  {
+    name: 'Regine A. Grospe',
+    rank: 'Teacher I',
+    group: 'ALS & Coordinators',
+    assignment: 'Reading Intervention Program (Fil) Focal Person (Grade 2 Faculty)',
+  },
+  {
+    name: 'Ma. Ireen P. Lejano',
+    rank: 'Teacher III',
+    group: 'ALS & Coordinators',
+    assignment: 'District & School MTB Coordinator; Drum & Lyre Band Coordinator; LIS & EBEIS In-Charge',
+  },
+  {
+    name: 'Brenda R. Tadeja',
+    rank: 'Teacher III',
+    group: 'ALS & Coordinators',
+    assignment: 'Finance Officer (Grade 6 Faculty)',
+  },
+  {
+    name: 'Wilma S. Santos',
+    rank: 'Teacher III',
+    group: 'ALS & Coordinators',
+    assignment: 'School Partnership Coordinator (Grade 4 Faculty)',
+  },
+
+  // Non-Teaching Personnel
+  {
+    name: 'Kym Shaira P. Ramos',
+    rank: 'Administrative Officer II',
+    group: 'Non-Teaching',
+    assignment: 'School Administrative Office',
+  },
+  {
+    name: 'Niña D. Ano-os',
+    rank: 'Utility',
+    group: 'Non-Teaching',
+    assignment: 'Campus Maintenance & Support',
+  },
+  {
+    name: 'Jayson V. Lapid',
+    rank: 'Utility',
+    group: 'Non-Teaching',
+    assignment: 'Campus Maintenance & Support',
+  },
+  {
+    name: 'Jetulio P. De Guzman',
+    rank: 'Security Guard',
+    group: 'Non-Teaching',
+    assignment: 'Campus Security',
+  },
+  {
+    name: 'Ernesto B. Torres',
+    rank: 'Security Guard',
+    group: 'Non-Teaching',
+    assignment: 'Campus Security',
+  },
+  {
+    name: 'Julieta I. Silvestre',
+    rank: 'Security Guard',
+    group: 'Non-Teaching',
+    assignment: 'Campus Security',
+  },
+  {
+    name: 'Cristina R. Amado',
+    rank: 'Ex-Bataan Night Guard',
+    group: 'Non-Teaching',
+    assignment: 'Night Campus Security',
   },
 ];
 

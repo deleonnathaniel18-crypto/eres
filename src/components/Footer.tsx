@@ -41,6 +41,7 @@ export function Footer() {
           <h3 className="site-footer__subheading">Portal Navigation</h3>
           <ul className="site-footer__list">
             <li><Link to="/">Main School Portal</Link></li>
+            <li><Link to="/bulletin">All Bulletins &amp; Advisories</Link></li>
             <li><Link to="/admissions">Enrollment Guide &amp; Forms</Link></li>
             <li><Link to="/academics">Academics (K–6 &amp; MATATAG)</Link></li>
             <li><Link to="/about">History, Directory &amp; SBM</Link></li>
@@ -51,8 +52,34 @@ export function Footer() {
         </div>
 
         <div>
-          <h3 className="site-footer__subheading">Official DepEd &amp; Location Reference</h3>
+          <h3 className="site-footer__subheading">Official Contact &amp; DepEd Links</h3>
           <ul className="site-footer__list">
+            <li>
+              <strong>Phone:</strong>{' '}
+              <a href={SCHOOL_PROFILE.phoneHref} className="mono">
+                {SCHOOL_PROFILE.phone}
+              </a>
+            </li>
+            <li>
+              <strong>DepEd Email:</strong>{' '}
+              <a href={`mailto:${SCHOOL_PROFILE.email}`} className="mono">
+                {SCHOOL_PROFILE.email}
+              </a>
+            </li>
+            <li>
+              <strong>School Email:</strong>{' '}
+              <a href={`mailto:${SCHOOL_PROFILE.altEmail}`}>{SCHOOL_PROFILE.altEmail}</a>
+            </li>
+            <li>
+              <strong>Facebook:</strong>{' '}
+              <a href={SCHOOL_PROFILE.facebookUrl} target="_blank" rel="noreferrer">
+                DepEd136622ERES
+              </a>{' '}
+              •{' '}
+              <a href={SCHOOL_PROFILE.messengerUrl} target="_blank" rel="noreferrer">
+                Messenger
+              </a>
+            </li>
             <li>
               <a href={SCHOOL_PROFILE.sdoWebsite} target="_blank" rel="noreferrer">
                 DepEd SDO Caloocan (depedcaloocan.com)
@@ -61,13 +88,6 @@ export function Footer() {
             <li>
               SDO Email:{' '}
               <a href={`mailto:${SCHOOL_PROFILE.sdoEmail}`}>{SCHOOL_PROFILE.sdoEmail}</a>
-            </li>
-            <li className="site-footer__note">
-              <strong>School Contact (Verify):</strong> {SCHOOL_PROFILE.legacyPhoneNote}
-            </li>
-            <li className="site-footer__note">
-              <strong>Campus Landmark:</strong> Corner Biglang-Awa St. &amp; 11th Ave., Grace Park
-              (near 10th/11th Ave. corridor &amp; LRT-1 5th Ave. / Monumento access).
             </li>
           </ul>
         </div>

@@ -1,4 +1,4 @@
-import { AlertCircle, MapPin } from 'lucide-react';
+import { Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { SCHOOL_PROFILE } from '../data/schoolData';
 
 export function ContactPage() {
@@ -24,12 +24,14 @@ export function ContactPage() {
                 borderRadius: 'var(--radius)',
                 backgroundColor: '#ffffff',
                 padding: '1.25rem',
+                display: 'flex',
+                flexDirection: 'column',
               }}
             >
               <h2 className="serif" style={{ fontSize: '1.25rem', color: 'var(--navy)', marginBottom: '0.75rem' }}>
-                Campus Address &amp; Office Hours
+                Official School Contact Channels
               </h2>
-              <p>
+              <p style={{ marginBottom: '1rem' }}>
                 <strong>School Name:</strong> {SCHOOL_PROFILE.name}
                 <br />
                 <strong>DepEd School ID:</strong> <span className="mono">{SCHOOL_PROFILE.schoolId}</span>
@@ -39,15 +41,89 @@ export function ContactPage() {
                 <strong>Office Hours:</strong> {SCHOOL_PROFILE.officeHours}
               </p>
 
-              <div className="verify-banner" style={{ marginTop: '1rem' }}>
-                <AlertCircle size={18} strokeWidth={1.75} style={{ flexShrink: 0, marginTop: '2px' }} />
-                <div>
-                  <strong>Contact Verification Note:</strong> Legacy directory records list phone{' '}
-                  <span className="mono">352-35-66</span> and email{' '}
-                  <span className="mono">eres.lrmdsportal@gmail.com</span>. Because Metro Manila
-                  landlines transitioned to 8-digit numbers and school emails may change, please
-                  confirm current direct lines in person or via SDO Caloocan.
-                </div>
+              <ul
+                style={{
+                  listStyle: 'none',
+                  padding: '0.875rem 0',
+                  margin: 0,
+                  borderTop: '1px solid var(--border-light)',
+                  borderBottom: '1px solid var(--border-light)',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '0.75rem',
+                  fontSize: '0.9375rem',
+                }}
+              >
+                <li style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                  <Phone size={16} strokeWidth={1.75} style={{ color: 'var(--navy)', flexShrink: 0 }} />
+                  <span>
+                    <strong>Landline:</strong>{' '}
+                    <a href={SCHOOL_PROFILE.phoneHref} className="mono">
+                      {SCHOOL_PROFILE.phone}
+                    </a>
+                  </span>
+                </li>
+                <li style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                  <Mail size={16} strokeWidth={1.75} style={{ color: 'var(--navy)', flexShrink: 0 }} />
+                  <span>
+                    <strong>Official DepEd Email:</strong>{' '}
+                    <a href={`mailto:${SCHOOL_PROFILE.email}`} className="mono">
+                      {SCHOOL_PROFILE.email}
+                    </a>
+                  </span>
+                </li>
+                <li style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                  <Mail size={16} strokeWidth={1.75} style={{ color: 'var(--navy)', flexShrink: 0 }} />
+                  <span>
+                    <strong>School Email:</strong>{' '}
+                    <a href={`mailto:${SCHOOL_PROFILE.altEmail}`}>{SCHOOL_PROFILE.altEmail}</a>
+                  </span>
+                </li>
+                <li style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                  <MessageCircle size={16} strokeWidth={1.75} style={{ color: 'var(--navy)', flexShrink: 0 }} />
+                  <span>
+                    <strong>Facebook Page:</strong>{' '}
+                    <a href={SCHOOL_PROFILE.facebookUrl} target="_blank" rel="noreferrer">
+                      facebook.com/DepEd136622ERES
+                    </a>
+                  </span>
+                </li>
+              </ul>
+
+              <div
+                style={{
+                  marginTop: '1rem',
+                  padding: '0.75rem 0.875rem',
+                  backgroundColor: 'var(--bg-surface)',
+                  border: '1px solid var(--border-light)',
+                  borderRadius: 'var(--radius)',
+                  fontSize: '0.875rem',
+                  color: 'var(--ink-secondary)',
+                }}
+              >
+                <strong style={{ color: 'var(--navy)' }}>Walk-In &amp; Records Desk:</strong>{' '}
+                For SF 9 / SF 10 requests, enrollment verification, and transferee clearances,
+                please bring a valid parent/guardian ID during office hours.
+              </div>
+
+              <div style={{ marginTop: 'auto', paddingTop: '1.125rem', display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
+                <a
+                  href={SCHOOL_PROFILE.messengerUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn btn-primary"
+                >
+                  <MessageCircle size={16} strokeWidth={1.75} />
+                  Message on Messenger
+                </a>
+                <a
+                  href={SCHOOL_PROFILE.facebookUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn btn-secondary"
+                >
+                  Visit Facebook Page
+                </a>
               </div>
             </div>
 
@@ -87,20 +163,21 @@ export function ContactPage() {
 
               <div
                 style={{
-                  border: '1px dashed var(--border)',
-                  backgroundColor: 'var(--bg-surface)',
-                  padding: '1rem',
+                  border: '1px solid var(--border)',
                   borderRadius: 'var(--radius)',
-                  fontSize: '0.875rem',
-                  color: 'var(--ink-secondary)',
+                  overflow: 'hidden',
+                  backgroundColor: 'var(--bg-surface)',
                 }}
               >
-                <div className="mono" style={{ fontSize: '0.75rem', color: 'var(--navy)', fontWeight: 600 }}>
-                  [MAP REFERENCE PLACEHOLDER]
-                </div>
-                Corner Biglang-Awa St., 11th Ave., Barangay 100, Zone 9, District II, Grace Park,
-                Caloocan City, Metro Manila. Embed verified OpenStreetMap / Google Maps iframe upon
-                deployment.
+                <iframe
+                  title="Eulogio Rodriguez Elementary School Location Map"
+                  src="https://maps.google.com/maps?q=Eulogio+Rodriguez+Elementary+School+Biglang-Awa+St+11th+Ave+Caloocan+City&t=&z=17&ie=UTF8&iwloc=&output=embed"
+                  width="100%"
+                  height="260"
+                  style={{ border: 0, display: 'block' }}
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                />
               </div>
             </div>
           </div>
