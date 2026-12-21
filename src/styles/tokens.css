@@ -1,0 +1,48 @@
+:root {
+  color-scheme: light only;
+
+  /* Core Light-Mode Palette */
+  --bg-page: #ffffff;
+  --bg-surface: #f7f9f8;
+  --bg-paper: #faf9f5;
+  --bg-paper-fil: #fbf8f3;
+  --bg-notice: #fef9ec;
+
+  /* Ink & Contrast */
+  --ink-primary: #181c24;
+  --ink-secondary: #475569;
+  --ink-muted: #64748b;
+
+  /* ERES Institutional Palette (Matched to Campus Facade & Official Seal) */
+  --navy: #144d38; /* ERES Deep Forest Green (covered court & building trim) */
+  --navy-hover: #0e3a2a;
+  --navy-subtle: #eaf3ef;
+  --ochre: #c88a00; /* ERES Seal Sunburst Gold */
+  --ochre-dark: #8a5d00; /* High-contrast gold/amber for text on light backgrounds */
+  --fil-accent: #8f1d18; /* ERES Seal Torch Crimson for Filipino edition */
+
+  /* Borders & Rules */
+  --border: #cfd8d3;
+  --border-light: #e5ebe8;
+  --border-strong: #181c24;
+
+  /* Status / Tag Colors (Muted Civic) */
+  --tag-memo-bg: #eaf3ef;
+  --tag-memo-ink: #144d38;
+  --tag-weather-bg: #fef3c7;
+  --tag-weather-ink: #78350f;
+  --tag-event-bg: #eff6ff;
+  --tag-event-ink: #18355c;
+  --tag-placeholder-bg: #f3f4f6;
+  --tag-placeholder-ink: #374151;
+
+  /* Typography */
+  --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Layout & Radii */
+  --max-width: 1380px;
+  --radius: 4px;
+  --radius-none: 0px;
+}
