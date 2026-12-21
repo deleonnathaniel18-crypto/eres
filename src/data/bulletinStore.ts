@@ -97,8 +97,7 @@ export function useBulletins() {
       if (!localEnvToken) {
         return {
           ok: false,
-          error:
-            'Admin token is not configured for local preview. Set VITE_BULLETIN_ADMIN_TOKEN in .env.local or deploy on Cloudflare Pages with BULLETIN_ADMIN_TOKEN.',
+          error: 'Bulletin admin token is not configured.',
         };
       }
       if (clean === localEnvToken) {

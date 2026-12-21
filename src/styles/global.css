@@ -49,6 +49,31 @@ img {
   display: block;
 }
 
+/* Prevent iOS Safari auto-zoom on form focus (requires >= 16px) */
+input,
+select,
+textarea {
+  font-size: 1rem;
+}
+
+.directory-search {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  color: var(--ink-primary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background-color: #ffffff;
+}
+
+@media (min-width: 768px) {
+  .directory-search {
+    max-width: 320px;
+    font-size: 0.875rem;
+  }
+}
+
 .container {
   width: 100%;
   max-width: var(--max-width);

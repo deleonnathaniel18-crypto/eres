@@ -239,20 +239,11 @@ export function AboutPage() {
 
             <input
               type="search"
+              className="directory-search"
               placeholder="Search name, rank, or assignment..."
               value={directorySearch}
               onChange={(e) => setDirectorySearch(e.target.value)}
               aria-label="Search teacher and admin directory"
-              style={{
-                width: '100%',
-                maxWidth: '300px',
-                padding: '0.45rem 0.75rem',
-                fontFamily: 'var(--font-sans)',
-                fontSize: '0.875rem',
-                border: '1px solid var(--border)',
-                borderRadius: 'var(--radius)',
-                backgroundColor: '#ffffff',
-              }}
             />
           </div>
 

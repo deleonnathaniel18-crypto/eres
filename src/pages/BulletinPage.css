@@ -27,14 +27,20 @@
 
 .bulletin-search {
   width: 100%;
-  max-width: 320px;
-  padding: 0.45rem 0.75rem;
+  padding: 0.5rem 0.75rem;
   font-family: var(--font-sans);
-  font-size: 0.875rem;
+  font-size: 1rem;
   color: var(--ink-primary);
   background-color: #ffffff;
   border: 1px solid var(--border);
   border-radius: var(--radius);
+}
+
+@media (min-width: 900px) {
+  .bulletin-search {
+    max-width: 320px;
+    font-size: 0.875rem;
+  }
 }
 
 .bulletin-search:focus {
@@ -186,7 +192,7 @@
   width: 100%;
   padding: 0.5rem 0.625rem;
   font-family: var(--font-sans);
-  font-size: 0.9375rem;
+  font-size: 1rem;
   color: var(--ink-primary);
   background-color: #ffffff;
   border: 1px solid var(--border);

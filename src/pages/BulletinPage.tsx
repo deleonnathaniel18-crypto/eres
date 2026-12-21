@@ -60,7 +60,6 @@ const EMPTY_FORM: FormState = {
 export function BulletinPage() {
   const {
     bulletins,
-    syncMode,
     verifyAdminToken,
     addBulletin,
     updateBulletin,
@@ -297,12 +296,7 @@ export function BulletinPage() {
         <div className="container">
           <div className="bulletin-count mono">
             Showing {filteredBulletins.length} of {bulletins.length} bulletin
-            {bulletins.length === 1 ? '' : 's'} •{' '}
-            {syncMode === 'd1'
-              ? 'Synced with Cloudflare D1'
-              : syncMode === 'loading'
-                ? 'Syncing...'
-                : 'Local preview storage (run on Cloudflare Pages for D1 sync)'}
+            {bulletins.length === 1 ? '' : 's'}
           </div>
 
           {filteredBulletins.length === 0 ? (
