@@ -42,7 +42,8 @@ export function jsonResponse(data: unknown, status = 200): Response {
 }
 
 export function isValidToken(request: Request, env: Env): boolean {
-  const expected = env.BULLETIN_ADMIN_TOKEN || 'eres0987ERES';
+  const expected = env.BULLETIN_ADMIN_TOKEN?.trim();
+  if (!expected) return false;
   const provided = request.headers.get('x-eres-token')?.trim() || '';
   return provided.length > 0 && provided === expected;
 }

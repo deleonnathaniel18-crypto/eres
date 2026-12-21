@@ -3,7 +3,6 @@ import { ADVISORIES, type Advisory } from './schoolData';
 
 const STORAGE_KEY = 'eres_bulletins_v1';
 const TOKEN_SESSION_KEY = 'eres_bulletin_token_v1';
-export const FALLBACK_ADMIN_TOKEN = 'eres0987ERES';
 
 export type SyncMode = 'loading' | 'd1' | 'local-fallback';
 
@@ -94,7 +93,15 @@ export function useBulletins() {
         return { ok: true };
       }
 
-      if (clean === FALLBACK_ADMIN_TOKEN) {
+      const localEnvToken = import.meta.env.VITE_BULLETIN_ADMIN_TOKEN?.trim();
+      if (!localEnvToken) {
+        return {
+          ok: false,
+          error:
+            'Admin token is not configured for local preview. Set VITE_BULLETIN_ADMIN_TOKEN in .env.local or deploy on Cloudflare Pages with BULLETIN_ADMIN_TOKEN.',
+        };
+      }
+      if (clean === localEnvToken) {
         setSessionToken(clean);
         return { ok: true };
       }
