@@ -54,8 +54,9 @@ export function HomePage() {
 
   return (
     <div>
-      {/* Hero Section */}
-      <section className="hero">
+      <div className="above-the-fold">
+        {/* Hero Section */}
+        <section className="hero">
         <div className="container hero__grid">
           <div className="hero__content">
             <div className="hero__id-line">
@@ -138,6 +139,7 @@ export function HomePage() {
           </div>
         </div>
       </section>
+      </div>
 
       {/* Latest Announcements & Advisories */}
       <section className="section">

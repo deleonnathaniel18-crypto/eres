@@ -1,25 +1,20 @@
 .hero {
   background-color: var(--bg-surface);
   border-bottom: 1px solid var(--border);
-  padding: 2.25rem 0;
+  padding: 2rem 0;
 }
 
 .hero__grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 2rem;
+  gap: 1.5rem;
   align-items: center;
-}
-
-@media (min-width: 900px) {
-  .hero__grid {
-    grid-template-columns: 1.2fr 1fr;
-    gap: 2.5rem;
-  }
 }
 
 .hero__content {
   text-align: center;
+  max-width: 1080px;
+  margin: 0 auto;
 }
 
 .hero__id-line {
@@ -30,7 +25,7 @@
   font-size: 0.78125rem;
   font-weight: 600;
   color: var(--ochre-dark);
-  margin-bottom: 0.625rem;
+  margin-bottom: 0.5rem;
   letter-spacing: 0.04em;
 }
 
@@ -45,7 +40,7 @@
 
 @media (min-width: 768px) {
   .hero__title {
-    font-size: 2.5rem;
+    font-size: clamp(2.125rem, 2.2vw + 1rem, 2.75rem);
   }
 }
 
@@ -53,33 +48,20 @@
   font-size: 0.9375rem;
   font-weight: 600;
   color: var(--ink-primary);
-  margin-bottom: 0.875rem;
+  margin-bottom: 0.75rem;
 }
 
 .hero__tagline {
   font-size: 1rem;
   color: var(--ink-secondary);
-  max-width: 56ch;
-  margin: 0 auto 1.375rem;
-}
-
-@media (min-width: 900px) {
-  .hero__content {
-    text-align: left;
-  }
-
-  .hero__id-line {
-    justify-content: flex-start;
-  }
-
-  .hero__tagline {
-    margin: 0 0 1.375rem;
-  }
+  max-width: 86ch;
+  margin: 0 auto 1.25rem;
 }
 
 .hero__actions {
   display: flex;
   flex-wrap: nowrap;
+  justify-content: center;
   gap: 0.5rem;
 }
 
@@ -105,11 +87,44 @@
   }
 }
 
+.hero__media {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+@media (min-width: 960px) {
+  .above-the-fold {
+    min-height: calc(100dvh - 104px);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .hero {
+    flex: 1 1 auto;
+    display: flex;
+    align-items: center;
+    padding: clamp(1.25rem, 2.5vh, 2rem) 0;
+  }
+
+  .hero__grid {
+    gap: clamp(1.25rem, 2.2vh, 1.75rem);
+  }
+
+  .hero__tagline {
+    font-size: 1.0625rem;
+  }
+
+  .hero__media .photo-frame__img {
+    max-height: clamp(260px, 48vh, 520px);
+  }
+}
+
 /* Quick Links / Parent Utility Bar */
 .utility-bar {
   background-color: #ffffff;
   border-bottom: 1px solid var(--border);
-  padding: 1.25rem 0;
+  padding: 1.125rem 0;
 }
 
 .utility-bar__grid {
